@@ -26,7 +26,7 @@
       <div>
         <div class="menu-dish-top">
           <div style="display:flex;gap:5px">${d.both ? '<div class="veg-badge-box" title="Veg option"><div class="veg-badge-dot"></div></div><div class="nonveg-badge-box" title="Non-veg option"><div class="nonveg-badge-dot"></div></div>' : `<div class="${d.isVeg ? 'veg-badge-box' : 'nonveg-badge-box'}" title="${d.isVeg ? 'Vegetarian' : 'Non-Vegetarian'}"><div class="${d.isVeg ? 'veg-badge-dot' : 'nonveg-badge-dot'}"></div></div>`}</div>
-          <div style="display:flex;align-items:center;gap:4px;font-size:.82rem;color:#f5cf7b"><span>★</span><b>${d.rating}</b></div>
+          <div style="display:flex;align-items:center;gap:4px;font-size:.82rem;color:var(--accent)"><span>★</span><b>${d.rating}</b></div>
         </div>
         <h4 class="menu-dish-name">${d.name}</h4>
         <p class="menu-dish-desc">${d.description}</p>
@@ -46,8 +46,8 @@
     count.textContent = `Showing ${list.length} of ${data.length} dishes`;
 
     if (!list.length) {
-      grid.innerHTML = `<div style="text-align:center;padding:60px 20px;border:1px dashed rgba(212,163,89,.3);border-radius:12px;color:var(--text-muted)">
-        <div style="font-size:2rem;color:var(--gold-primary)">🍽️</div><h4 style="color:#fff;font-size:1.25rem;margin:6px 0">No dishes found</h4>
+      grid.innerHTML = `<div style="text-align:center;padding:60px 20px;border:1px dashed var(--border-beige);background:var(--bg-ivory);border-radius:12px;color:var(--text-muted)">
+        <div style="font-size:2rem;color:var(--accent)">🍽️</div><h4 style="color:var(--text-primary);font-size:1.25rem;margin:6px 0">No dishes found</h4>
         <p>${q ? `Nothing matches “${q}”.` : 'Try another category or switch the Veg / Non-Veg filter to All.'}</p></div>`;
       return;
     }

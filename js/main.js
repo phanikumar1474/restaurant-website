@@ -109,7 +109,7 @@
   });
 
   /* ---------- favourite hearts ---------- */
-  const heartSvg = f => `<svg width="19" height="19" viewBox="0 0 24 24" fill="${f ? '#ff4757' : 'none'}" stroke="${f ? '#ff4757' : 'currentColor'}" stroke-width="1.8"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`;
+  const heartSvg = f => `<svg width="19" height="19" viewBox="0 0 24 24" fill="${f ? '#b91c1c' : 'none'}" stroke="${f ? '#b91c1c' : 'currentColor'}" stroke-width="1.8"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`;
   let saved = []; try { saved = JSON.parse(sessionStorage.getItem('pgv-favs') || '[]'); } catch (_) {}
   const favs = new Set(saved);
   $$('.btn-heart').forEach(b => {
@@ -132,16 +132,16 @@
         <div>
           <div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px">
             <div class="${d.isVeg ? 'veg-badge-box' : 'nonveg-badge-box'}"><div class="${d.isVeg ? 'veg-badge-dot' : 'nonveg-badge-dot'}"></div></div>
-            <span style="font-size:.8rem;color:${d.isVeg ? '#2ecc71' : '#e74c3c'};font-weight:600">${d.isVeg ? 'Pure Vegetarian' : 'Non-Vegetarian'}</span>
-            ${d.badge ? `<span style="font-size:.72rem;padding:2px 8px;border-radius:9999px;background:rgba(212,154,61,.2);color:var(--gold-primary);border:1px solid rgba(212,154,61,.4);font-weight:600">${d.badge}</span>` : ''}
+            <span style="font-size:.8rem;color:${d.isVeg ? '#1f8b4c' : '#c0392b'};font-weight:600">${d.isVeg ? 'Pure Vegetarian' : 'Non-Vegetarian'}</span>
+            ${d.badge ? `<span style="font-size:.72rem;padding:2px 8px;border-radius:9999px;background:var(--bg-ivory);color:var(--accent);border:1px solid var(--border-beige);font-weight:600">${d.badge}</span>` : ''}
           </div>
-          <h3 class="font-serif" style="font-size:1.45rem;color:#fff;line-height:1.25">${d.name}</h3>
+          <h3 class="font-serif" style="font-size:1.45rem;color:var(--text-primary);line-height:1.25">${d.name}</h3>
         </div>
-        <span style="font-size:1.35rem;font-weight:700;color:var(--gold-bright);white-space:nowrap">₹${d.price}</span>
+        <span style="font-size:1.35rem;font-weight:700;color:var(--accent);white-space:nowrap">₹${d.price}</span>
       </div>
       <p style="color:var(--text-muted);line-height:1.7;font-size:.95rem;margin-bottom:1.5rem">${d.description}</p>
-      <div style="display:flex;align-items:center;justify-content:space-between;padding-top:1rem;border-top:1px solid rgba(212,163,89,.2)">
-        <div style="color:#f5cf7b"><span>★</span> <b>${d.rating}</b> <span style="color:var(--text-muted);font-size:.85rem">(${d.reviewsCount} Ratings)</span></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding-top:1rem;border-top:1px solid var(--border-beige)">
+        <div style="color:var(--accent)"><span>★</span> <b>${d.rating}</b> <span style="color:var(--text-muted);font-size:.85rem">(${d.reviewsCount} Ratings)</span></div>
         <a class="btn-gold-pill" href="tel:+918096977779" style="padding:.45rem 1.25rem;font-size:.88rem">Call to Order</a>
       </div>`;
     dishModal.classList.add('active');
